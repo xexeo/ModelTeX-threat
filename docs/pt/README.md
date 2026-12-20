@@ -1,3 +1,3 @@
-# Site em português
+# `docs/pt/` — Documentação em Português (PT-BR)
 
-Página do ModelTeX-threat em português, com estilos e logos compartilhados com a versão em inglês.
+Página em português brasileiro do pacote **ModelTeX-threat** (`index.html`), seguindo o padrão editorial da família ModelTeX.
