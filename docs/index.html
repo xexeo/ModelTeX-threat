@@ -1,49 +1,144 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ModelTeX-threat — Defensive threat modeling in LaTeX and TikZ</title>
-  <meta name="description" content="Draw data-flow review diagrams and trees of undesirable events.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modeltex-threat — Attack–Defense Trees &amp; STRIDE Diagrams for LaTeX &amp; TikZ</title>
+  <meta name="description" content="Attack and Attack–Defense Trees (Schneier 1999; Mauw &amp; Oostdijk 2006; Kordy et al. 2014; Jhawar et al. 2015) and STRIDE Trust-Boundary Diagrams (Shostack 2014) for LaTeX and TikZ over modeltex-base (OMG DD 1.1).">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-threat/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-threat/pt/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="favicon.svg" alt="modeltex-threat icon">
+        <span>ModelTeX<span class="suffix">-threat</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#examples">Examples</a>
+        <a href="#quickref">Quick Reference</a>
+        <a href="#references">References</a>
+        <a href="manual.pdf">Manual PDF</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+        <span class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
+          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="hero-languages">
-          <span class="lang-switch" aria-label="Language">
-            <a href="./" aria-current="page"><span class="flag flag-us" aria-hidden="true"></span>EN</a>
-            <a href="pt/"><span class="flag flag-br" aria-hidden="true"></span>PT-BR</a>
-          </span>
+        <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-threat logo"></div>
+        <div class="badges">
+          <span class="badge stable">v0.1.0 · OMG DD 1.1</span>
+          <span class="badge">ADTrees · Sequential AND · STRIDE</span>
+          <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
+          <span class="badge">LPPL 1.3c</span>
         </div>
-        <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="ModelTeX-threat"></div>
-        <h1>Defensive threat modeling in LaTeX and TikZ</h1>
-        <p class="lead">Draw data-flow review diagrams and trees of undesirable events.</p>
+        <h1>Attack–Defense Trees &amp; STRIDE Diagrams in LaTeX &amp; TikZ</h1>
+        <p class="lead">Author security threat models natively in LaTeX using <strong>Attack &amp; Attack–Defense Trees</strong> (OR, curved-arc AND, left-to-right Sequential AND, cost/difficulty/probability pills, and inhibitory countermeasures) alongside <strong>STRIDE Trust-Boundary Diagrams</strong> (external interactors, processes, open-sided data stores, dashed trust boundaries, and <code>[S,T,R,I,D,E]</code> flow badges) — built over <code>modeltex-base</code> (OMG DD 1.1).</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-threat">GitHub</a>
-          <a class="btn btn-secondary" href="#manual">Manual</a>
-          <a class="btn btn-secondary" href="#quick-reference">Quick Reference</a>
+          <a class="btn btn-secondary" href="manual.pdf">Manual (PDF)</a>
+          <a class="btn btn-secondary" href="#quickref">Quick Reference</a>
           <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         </div>
-        <div class="badges"><span class="badge stable">In development</span></div>
       </div>
     </section>
-    <section class="alt" id="manual">
+
+    <section class="alt" id="overview">
       <div class="wrap">
-        <h2 class="sec-title">Manual preview</h2>
-        <p>Show trust boundaries in data-flow diagrams and record defensive findings using STRIDE categories.</p>
-        <p><a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">OWASP Threat Modeling</a></p>
+        <h2 class="sec-title">Dual-Profile Threat Modeling over OMG DD 1.1</h2>
+        <p class="sec-sub">Generated from a single 4-phase literate source (<code>modeltex-threat.dtx</code>) with a 5-test executable verification suite on both pdfLaTeX and LuaLaTeX.</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Profile 1 · ADTrees</span>
+            <h3>Attack &amp; Attack–Defense Trees</h3>
+            <p><code>\AttackGoal</code>, sharp <code>\AttackLeaf</code>, and double-bordered <code>\DefenseNode</code> shapes with <code>cost=</code>, <code>diff=</code>, and <code>prob=</code> pills, <code>\AttackOR</code>, curved-arc <code>\AttackAND</code>, left-to-right <code>\AttackSAND</code>, and inhibitory <code>\AttackCounter</code> links.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Profile 2 · STRIDE</span>
+            <h3>Trust-Boundary Data Flows</h3>
+            <p><code>\STRIDEExternal</code> rectangles, <code>\STRIDEProcess</code> rounded/circle nodes, open-sided <code>\STRIDEStore</code> bars, dashed <code>\TrustBoundary</code> containers, and <code>\STRIDEFlow</code> arrows with <code>stride=&lt;S,T,R,I,D,E&gt;</code> badges.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">OMG DD 1.1 &amp; Monochrome</span>
+            <h3>Validation, Ports &amp; Print B&amp;W</h3>
+            <p>Phase-1 ID and endpoint checks, domain binding (<code>model=</code>), semantic ports (<code>\ModelTeXViewPort</code>), scoped <code>\ModelTeXSetStyle</code> restyling, and strict black-and-white <code>[monochrome]</code> output.</p>
+          </article>
+        </div>
       </div>
     </section>
-    <section id="quick-reference">
+
+    <section id="examples">
       <div class="wrap">
-        <h2 class="sec-title">Quick Reference</h2>
-        <p>Dashed frames identify trust boundaries. Label each flow with the data that crosses it.</p>
+        <h2 class="sec-title">Rendered Threat-Modeling Examples</h2>
+        <p class="sec-sub">Compiled directly from the standalone sources in <code>examples/</code> with pdfLaTeX and rendered at 180 DPI.</p>
+        <div class="cards-2">
+          <article class="card">
+            <span class="pill-tag">Profile 1 · OR, AND &amp; SAND</span>
+            <h3>Attack–Defense Tree with Countermeasures</h3>
+            <div class="fig"><img src="ex-attack-tree.png" alt="Attack-Defense Tree with OR, AND arc, SAND left-to-right arrow, attribute pills, and DefenseNode countermeasures"></div>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Profile 2 · Trust Boundaries</span>
+            <h3>STRIDE Data-Flow Threat Model</h3>
+            <div class="fig"><img src="ex-stride.png" alt="STRIDE Trust-Boundary Diagram with external interactors, processes, open-sided data stores, and STRIDE flow badges"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">Monochrome · Print-Ready</span>
+            <h3>Pure Black-and-White Attack–Defense Tree (<code>\begin{attacktree}[monochrome]</code>)</h3>
+            <div class="fig"><img src="ex-monochrome.png" alt="Pure black-and-white Attack-Defense Tree rendered with monochrome option"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Quick Reference &amp; Build</h2>
+        <p class="sec-sub">Requires <code>modeltex-base</code> v0.6.5+. Wrap declarations in <code>\begin{attacktree}[options]</code> or <code>\begin{stridediagram}[options]</code>:</p>
+        <pre><code>\AttackGoal[at={(x,y)},prob={0.25}]{id}{Goal}
+\AttackLeaf[at={(x,y)},cost={\$50},diff={Low}]{id}{Leaf}
+\DefenseNode[at={(x,y)}]{id}{Defense}
+\AttackOR{parent}{c1,c2}   \AttackAND{parent}{c1,c2}   \AttackSAND{parent}{c1,c2}
+\AttackCounter{attack}{defense}{blocks}
+
+\STRIDEExternal[at={(x,y)}]{id}{Actor}   \STRIDEProcess[at={(x,y)}]{id}{Service}
+\STRIDEStore[at={(x,y)}]{id}{Database}   \TrustBoundary{tb}{Zone Title}{p1,s1}
+\STRIDEFlow[stride={S,T,I}]{src}{dst}{HTTPS Request}</code></pre>
+        <pre><code>latex -interaction=nonstopmode -halt-on-error modeltex-threat.ins
+pdflatex -interaction=nonstopmode -halt-on-error modeltex-threat-tests.tex
+lualatex -interaction=nonstopmode -halt-on-error modeltex-threat-tests.tex
+lualatex -interaction=nonstopmode -halt-on-error modeltex-threat.dtx</code></pre>
+      </div>
+    </section>
+
+    <section id="references">
+      <div class="wrap">
+        <h2 class="sec-title">References, Standards &amp; Tools</h2>
+        <p class="sec-sub">Foundational attack-tree and threat-modeling literature, OMG specification, and related tooling.</p>
+        <ul>
+          <li><a href="https://www.schneier.com/essays/archives/1999/12/attack-trees.html" target="_blank" rel="noopener">Schneier, B. (1999). Attack Trees: Modeling security threats. <em>Dr. Dobb's Journal</em>, 24(12), 21–29 (no DOI assigned)</a></li>
+          <li><a href="https://doi.org/10.1007/11734727_17" target="_blank" rel="noopener">Mauw, S., &amp; Oostdijk, M. (2006). Foundations of Attack Trees. <em>ICISC 2005</em>, LNCS, pp. 186–198 (DOI: 10.1007/11734727_17)</a></li>
+          <li><a href="https://doi.org/10.1093/logcom/exs029" target="_blank" rel="noopener">Kordy, B., Mauw, S., Radomirovic, S., &amp; Schweitzer, P. (2014). Attack-defense trees. <em>Journal of Logic and Computation</em>, 24(1), 55–87 (DOI: 10.1093/logcom/exs029)</a></li>
+          <li><a href="https://doi.org/10.1007/978-3-319-18467-8_23" target="_blank" rel="noopener">Jhawar, R., Kordy, B., Mauw, S., Radomirović, S., &amp; Trujillo-Rasua, R. (2015). Attack Trees with Sequential Conjunction. <em>IFIP SEC 2015</em>, pp. 339–353 (DOI: 10.1007/978-3-319-18467-8_23)</a></li>
+          <li>Shostack, A. (2014). <em>Threat Modeling: Designing for Security</em>. Wiley (no DOI assigned).</li>
+          <li><a href="https://owasp.org/www-project-threat-dragon/" target="_blank" rel="noopener">OWASP Threat Dragon — Open-Source Threat Modeling Tool</a></li>
+          <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">OMG Diagram Definition (DD) 1.1 Specification</a></li>
+        </ul>
       </div>
     </section>
   </main>
+
   <script src="https://xexeo.github.io/assets/header.js" defer></script>
   <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
   <script src="https://xexeo.github.io/assets/footer.js" defer></script>

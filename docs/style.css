@@ -88,3 +88,5 @@ pre code { background: transparent; border: 0; padding: 0; color: inherit; }
 
 .hero-languages { display:flex; justify-content:flex-end; margin-bottom:14px; }
 .cta-row + .badges { margin-top:18px; margin-bottom:0; }
+#references ul { padding-left: 22px; display: grid; gap: 8px; }
+#references li { color: var(--soft); font-size: 0.95rem; }
